@@ -1,0 +1,36 @@
+# Example Custom Agent: Sentiment / Text Analyzer
+# Copy this file, rename it, and modify to create your own agent.
+# No Python coding required.
+
+name: text_analyzer
+display_name: "Text Analyzer"
+description: "Analyzes text columns in the dataset for patterns and content quality"
+version: "1.0"
+
+prerequisites:
+  - data_engineer
+
+reads_from:
+  - agent: data_engineer
+    output_type: cleaned_data
+    fields: [dataframe, schema]
+
+output_type: text_analysis_report
+
+steps:
+  - name: filter_text_columns
+    type: filter_columns
+    params:
+      dtype: object
+
+  - name: compute_text_stats
+    type: compute_stats
+    params:
+      operations: [value_counts, nunique]
+
+quality_gate:
+  min_score: 40
+
+output_fields:
+  - text_column_stats
+  - quality_score

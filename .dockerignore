@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.pkl
+outputs/artifacts/*.parquet
+outputs/message_board_state.json
+.git/
+.env
+*.egg-info/

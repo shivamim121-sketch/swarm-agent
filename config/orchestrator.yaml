@@ -1,0 +1,28 @@
+dependency_graph:
+  data_engineer:
+    prerequisites: []
+    outputs: ["cleaned_data", "schema_doc"]
+  statistician:
+    prerequisites: ["data_engineer"]
+    outputs: ["eda_report", "hypothesis_tests"]
+  ml_engineer:
+    prerequisites: ["data_engineer", "statistician"]
+    outputs: ["models", "forecasts", "feature_importance"]
+  strategist:
+    prerequisites: ["statistician", "ml_engineer"]
+    outputs: ["insights", "recommendations", "roi_analysis"]
+  designer:
+    prerequisites: ["all"]
+    outputs: ["dashboard", "pdf_report"]
+
+quality_gates:
+  data_engineer:
+    min_score: 70
+  statistician:
+    min_score: 60
+  ml_engineer:
+    min_score: 60
+  strategist:
+    min_score: 50
+  designer:
+    min_score: 0

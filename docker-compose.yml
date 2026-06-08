@@ -1,0 +1,30 @@
+version: "3.9"
+
+services:
+  swarm-dashboard:
+    build: .
+    container_name: agentic-bi-swarm
+    ports:
+      - "8501:8501"
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+    restart: unless-stopped
+
+  swarm-cli:
+    build: .
+    container_name: agentic-bi-swarm-cli
+    volumes:
+      - ./data:/app/data
+      - ./outputs:/app/outputs
+    environment:
+      - GROQ_API_KEY=${GROQ_API_KEY:-}
+    entrypoint: ["python", "run.py"]
+    command: ["--dataset", "data/synthetic/churn_dataset.csv",
+              "--question", "Which customers are at risk of churning?",
+              "--verbose"]
+    profiles:
+      - cli

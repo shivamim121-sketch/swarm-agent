@@ -1,0 +1,21 @@
+agents:
+  data_engineer:
+    name: "Data Engineer"
+    description: "Handles data cleaning, schema detection, and SQL generation"
+    tools: ["pandas", "sqlalchemy"]
+  statistician:
+    name: "Statistician"
+    description: "Performs EDA, hypothesis testing, and correlation analysis"
+    tools: ["scipy", "statsmodels", "seaborn"]
+  ml_engineer:
+    name: "ML Engineer"
+    description: "Builds predictive models and forecasts"
+    tools: ["sklearn", "prophet", "xgboost", "shap"]
+  strategist:
+    name: "Strategist"
+    description: "Translates technical outputs into business strategy"
+    tools: ["llm"]
+  designer:
+    name: "Designer"
+    description: "Creates dashboards and executive reports"
+    tools: ["streamlit", "reportlab", "plotly"]
